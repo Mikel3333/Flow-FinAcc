@@ -1,0 +1,137 @@
+NIK:
+
+Maker
+8200782725-> ops
+9001801027-> HO(IT)
+280608038-> HO(Sec)
+8161202493-> HO(Fleet)
+
+Checker
+8200382193-> Ops
+9001701011-> HO (IT)
+280608038-> HO(Sec)
+8151001729-> HO(Fleet)
+
+Verifikator MOA Repair
+9001701021 ( IT )
+8160201912 ( GA )
+
+Verifikator MOA Kas
+1000912005 (281108011)
+
+Verifikator HR
+1001105019
+
+Verifikasi Asset
+ccc( IT )
+8140900241 ( GA - verifikator 1 )
+1000806026( GA - verifikator 2 )
+
+Approval 1-4
+280108009
+1001211010
+1001205011
+B8ADV
+
+Purchase
+1000904022
+
+Finance :
+280608034
+
+Akunting :
+8190780311
+
+280608034
+
+8190106196 (Verifikasi Reimburst Deklarasi)
+281108011 (Verfikator Reimburst)
+280608034 (Validator Reimburst)
+
+Manager Purchase
+8161104847
+
+Benefit Appr:
+280908017
+http://10.10.0.223/ADV/IT/MOAApprovalRequest.aspx (MENU APPROVAL REQUEST)  (8200883188) AKUN TESTER untuk OPERATOR (Akun yang ingin diganti pas UAT) 8200482336 IMEI LAMA : 865932048736621 (Akun yang akan diganti nanti) (8190206336) Akun testing (8150101038)
+ini
+280908017 0c112189a2373e7d IMEI LAMA 1 : 6b4154f5150724cb IMEI EMULATOR : 139bd707e16eeee3
+
+IMEI LAMA SURYANTO : 159c3f38b0447518
+FLOW:s
+
+Benefit, MoA Asset, MoA SPDTH yang gak pakai deklarasi
+nanti coba di cek mungkin ya...   --mikel coba, benefit pakai deklarasi
+
+A. Jenis tipe MOA Biasa (selain asset dan benefit dan SPDTH) (Kas,
+
+1. Cabang input
+2. BM Validasi
+3. Approval 1-4 (bisa revisi, balik ke point 1)
+4. Data muncul di finance
+5. Finance melakukan proses dana (bisa revisi, balik ke point 1)
+6. Finance melakukan close dana
+7. Cabang input deklarasi
+8. BM Validasi Deklarasi
+9. Approval 1-4 (bisa revisi, balik ke point 7) - Jika nominal deklarasi lebih dari nominal pengajuan, harus di approve antara 1-4
+10. Data muncul di accounting
+11. Accounting melakukan verifikasi deklarasi (bisa revisi, balik ke point 7)
+12. Accounting melakukan validasi deklarasi
+END
+8190106196 (Verifikasi Reimburst Deklarasi)
+281108011 (Verfikator Reimburst)
+280608034 (Validator Reimburst)
+
+B. Jenis tipe MOA Asset
+
+1. Cabang input MOA asset (8200782725)
+2. BM Validasi (8200382193)
+3. Verifikasi Asset 
+4. Approval 1-4 (divisi bisa revisi, balik ke point 1)
+5. Data muncul di purchase (1000904022)
+6. Purchasing melakukan proses purchase (bisa revisi, balik ke point 1) (1000904022)
+7. Purchasing melakukan delivery
+8. Cabang melakukan good receive
+9. Purchasing melakukan close purchase
+10. Cabang input deklarasi (Asset ga input deklarasi bjir)
+11. BM Validasi Deklarasi
+12.Approval 1-4 (bisa revisi, balik ke point 7) - Jika nominal deklarasi lebih dari nominal pengajuan, harus di approve antara 1-4
+13. Data muncul di accounting
+14. Accounting melakukan verifikasi deklarasi (bisa revisi, balik ke point 7)
+15. Accounting melakukan validasi deklarasi
+END
+
+C. Jenis tipe MOA SPDTH
+
+Cabang input MOA asset
+BM Validasi
+Verifikasi divisi
+Approval 1-4 (divisi bisa revisi, balik ke point 1)
+Data muncul di purchase
+Purchasing melakukan proses purchase (bisa revisi, balik ke point 1)
+Purchasing melakukan delivery
+Purchasing melakukan close purchase
+Cabang input deklarasi
+BM Validasi Deklarasi
+Approval 1-4 (bisa revisi, balik ke point 7) - Jika nominal deklarasi lebih dari nominal pengajuan, harus di approve antara 1-4
+Data muncul di accounting
+Accounting melakukan verifikasi deklarasi (bisa revisi, balik ke point 7)
+Accounting melakukan validasi deklarasi
+END
+
+D. Jenis tipe MOA Benefit (DI TES DULU)
+
+Cabang input (8200782725)
+BM Validasi  (8200382193)
+Verifikasi Benefit HR (1001105019)
+Approval 1-4 (bisa revisi, balik ke point 1) (280908017) -> (1001211010) | Agile -> (280108009)
+Data muncul di finance (280608034)
+Finance melakukan proses dana (bisa revisi, balik ke point 1) (280608034)
+Finance melakukan close dana
+Cabang input deklarasi
+BM Validasi Deklarasi (8200382193)
+Approval 1-4 (bisa revisi, balik ke point 7) - Jika nominal deklarasi lebih dari nominal pengajuan, harus di approve antara 1-4
+Data muncul di accounting
+Accounting melakukan verifikasi deklarasi (bisa revisi, balik ke point 7)
+Accounting melakukan validasi deklarasi
+END

@@ -1,0 +1,138 @@
+FIXAM
+
+ROLE yang digunakan :
+1. FIXAM_OPR Untuk Inputer
+2. FIXAM_PICPUSAT untuk Finance
+3. FIXAM_Purchase untuk Purchasing
+4. FIXAM_Accounting untuk Accounting
+5. FIXAM_APR untuk Approver (Manager)
+6. FIXAM_APRPUR untuk Approver purchasing
+7. FIXAM_Audit untuk Team AuditPMD-202209262299
+---
+PMD250600001
+8200582552
+8141000444
+http://10.10.0.223/ADV/FIXAM/FIXAM\_RoleSelection.aspx
+WSSTR251002
+8200382193
+PMD250700001
+APPROVAL CIDENG
+9190312009
+---
+Operation (Rawamangun)
+8160501408(OPR)
+http://10.10.0.223/ADVFIXAM/APP/Default?userid=4vSS6Pu2w6b3SPDvoRbakw==\&roleid=oZ4rn73tU4TEYen/BaxSCw==
+280906001(APR)  (Approval 1 Rawamangun)
+http://10.10.0.223/ADVFIXAM/APP/Default?userid=MBFwtNvBe1eHzjbn9X4u4Q==\&roleid=V/O8idTncghpBq3LsI8Hvw==
+8141000444(Head)
+http://10.10.0.223/ADVFIXAM/APP/Default?userid=TQ7lwmNeIzEOUCyQCIAYVg==\&roleid=KfujknB5LX8tYiTJF4y+cA==
+---
+Operation (Semarang)
+1001211011(OPR)
+http://10.10.0.223/ADVFIXAM/APP/Default?userid=1xz0UDN+A40B0waKFK86Iw==\&roleid=oZ4rn73tU4TEYen/BaxSCw==
+5001301020(APR)
+http://10.10.0.223/ADVFIXAM/APP/Default?userid=Lr6wpbTd31s/wI17sTYVCw==\&roleid=V/O8idTncghpBq3LsI8Hvw==
+8161204904(Head)
+---
+Operation (Cideng)
+8200782725 (OPR)
+http://10.10.0.223/ADVFIXAM/APP/Default?userid=bRdB2wit3VIsSB/uhLVHtw==\&roleid=oZ4rn73tU4TEYen/BaxSCw==
+8201183652-1 (Approval 2)
+http://10.10.0.223/ADVFIXAM/APP/Default?userid=HID/FARMLO+DfHF/WfEiFg==\&roleid=V/O8idTncghpBq3LsI8Hvw==
+
+Operation (AKUN WSSTR Jakarta-Cideng)
+WSSTR251002 - FIXAM Operator (FIXAM\_OPR)
+http://10.10.0.223/ADVFIXAM/APP/Default?userid=LFg9fQyz0LaCphJX8RW7lA==\&roleid=oZ4rn73tU4TEYen/BaxSCw==
+WSSTR251002 - FIXAM IT (FIXAM\_IT)
+http://10.10.0.223/ADVFIXAM/APP/Default?userid=LFg9fQyz0LaCphJX8RW7lA==\&roleid=0pOdTOZM//b2FaYNEJaYLw==
+WSSTR251002 - FIXAM PIC Pusat (Finance) (FIXAM\_PICPUSAT)
+WSSTR251002 - FIXAM APPROVAL BOD
+http://10.10.0.223/ADVFIXAM/APP/Default?userid=LFg9fQyz0LaCphJX8RW7lA==\&roleid=0pOdTOZM//b2FaYNEJaYLw==
+
+FLOW PEMINDAHAN FIXAM :
+PMD250900001
+Add Pemindahan Baru di FIXAM\_OPR (Inputer = Penerima)
+2. Habis itu Submit lewat FIXAM\_OPR Cabang Penerima
+3. Pindah akun ke FIXAM\_OPR Cabang Pengirim
+4. Pilih Pemindahan, Pencet Kirim
+5. Setelah Kirim, Submit (Nanti Pas Kirim, di approve sesuai dengan cabang pengirim)
+6. Liat Approvalnya siapa, Biasanya di (FIXAM Approval Head (FIXAM\_HEAD)) Approval 1 Salah Satu dan 2 harus ke-dua duanya
+7. Habis itu pindah ke FIXAM_APR (Cabang Penerima) Habis itu terima
+8. Sebelum submit, Scroll ke Bawah ke detail barang, Setelah itu klik barang, dan update
+9. Ternyata ada Approval Ke dua di Cabang Penerima
+10. Habis itu done
+---
+FLOW PENCATATAN CABANG FIXAM :
+FLOW PEMINDAHAN FIXAM :
+---
+FLOW LENGKAP!!!
+PELEPASAN RUSAK (PERMANEN)
+1 = NEW
+2 = SUBMIT PERMINTAAN (REVISI BALIK ke 1, APPROVE jadi 3)
+3 = APPROVED PERMINTAAN
+4 = ON CHECK
+8 = SUBMIT PERBAIKAN (REVISI BALIK ke 4, APPROVE jadi 6)
+6 = APPROVE PERBAIKI
+7 = TERIMA BARANG
+9 = SUBMIT TERIMA PEMOHON (REVISI BALIK ke 7, APPROVE jadi 12)
+12 = DONE
+
+---
+YANG MUNCUL DI APPROVAL
+---
+1. PENCATATAN
+* Status = SUBMIT PURCHASE --Pencatatan Purchase
+* Status = SUBMIT -- Pencatatan
+2. PEMINDAHAN
+* Status = 2 (SUBMIT TERIMA) -- Pemindahan
+* Status = 5 (SUBMIT KIRIM) -- Pemindahan
+* Status = 8 (SUBMIT PENERIMA) -- Pemindahan
+3. PELEPASAN JUAL HILANG
+* Status = NEW -- Pelepasan Jual Hilang
+4. PELEPASAN RUSAK
+* 2 = SUBMIT PERMINTAAN
+* 8 = SUBMIT PERBAIKAN
+* 9 = SUBMIT TERIMA PEMOHON
+---
+---
+FLOW APPROVE/DECLINE
+---
+PENCATATAN PUCHASE =
+* DECLINE, Balik status NEW
+* APPROVE, menjadi APPROVED PURCHASE
+
+PENCATATAN =
+* REVISE, Balik status TERIMA BARANG
+* APPROVE, menjadi APPROVED
+
+PELEPASAN JUAL HILANG =
+* DECLINE, menjadi REJECT
+* APPROVE, menjadi APPROVED
+
+PEMINDAHAN =
+0 = REJECTED
+1 = NEW
+*2 = SUBMIT TERIMA (MUNCUL DI APPROVAL), jika di Revise menjadi STATUS 0, Jika di Approve menjadi STATUS 3*
+3 = APPROVE PENERIMA
+4 = KIRIM
+*5 = SUBMIT KIRIM (MUNCUL DI APPROVAL), jika di Revise menjadi STATUS 0, Jika di Approve menjadi STATUS 6*
+6 = APPROVE PENGIRIM
+7 = TERIMA
+*8 = SUBMIT TERIMA (MUNCUL DI APPROVAL), jika di Revise menjadi STATUS 7, Jika di Approve menjadi STATUS 9*
+9 = DONE
+
+PELEPASAN RUSAK (REPAIR)
+1 = NEW
+*2 = SUBMIT PERMINTAAN (REVISI BALIK ke 1, APPROVE jadi 3)*
+3 = APPROVED PERMINTAAN
+4 = ON CHECK
+*8 = SUBMIT PERBAIKAN (REVISI BALIK ke 4, APPROVE jadi 6)*
+6 = APPROVE PERBAIKI
+7 = TERIMA BARANG
+*9 = SUBMIT TERIMA PEMOHON (REVISI BALIK ke 7, APPROVE jadi 12)*
+12 = DONE
+---
+
+PELEPASAN RUSAK (PERMANEN)
+5 = PERMANENT
+10 = JUAL

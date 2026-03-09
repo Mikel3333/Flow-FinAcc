@@ -1,0 +1,12 @@
+Flow Purhase Order
+
+1. Role PO_OPR (Cabang) input PO, Add Item, lalu submit PO (MAMAT)
+2. Approval meng Approve Inputan PO
+3. Cabang Kirim Email
+4. Revise / Revisi PO jika ingin. dilakukan oleh Staff purchasing, dan hanya bisa dilakukan Apabila Status
+PO-nya “ Approved “ dan sudah Send Email
+5. Cabang menambahkan payment voucher, Lepas tu Submit dan Approve di List Payment Voucher
+6. approve payment voucher oleh Manager Purchase dan
+Finance (RoleID MGR PURCH = PO_MPUR & FINANCE = PO_FIN). (PO_FIN: 280608034)
+7. Validasi Accounting & Manager Accounting (PO_ACC & PO_MACC) 
+8. Cabang Receive Item

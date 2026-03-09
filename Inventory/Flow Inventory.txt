@@ -1,0 +1,17 @@
+INVENTORY DO by MOA
+
+===
+
+1000902020 - GD
+Mamat - MGR
+8200782725 - OPR
+**8200382193 - BM
+
+Flow Inventory (DO)
+Flownya**
+GD - Input DO (Pilih RO/MOA) terus input detail & Process
+MGR - Approve DO
+GD - Submit DO
+OPR - Receive DO
+BM - Approve Receive
+**GD - Close DO

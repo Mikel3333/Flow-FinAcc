@@ -1,0 +1,79 @@
+PETTYCASH
+
+User Login Android Pettycash
+
+BON_Process
+9001701026
+
+BON_Pust
+8190780311
+
+FleetPusat
+8190279302
+
+AUDITDCT
+w-129
+
+BON_CAB
+9190512014(IT only)
+8210384696(Risk Only)
+8191080992(Finance Only)
+1001101088(Ops Cideng Only)
+8210584803(Ops Meruya Only)
+8210183855(Ops Bandung Only)
+
+Tanpa Role
+
+IT
+W-117
+1000909009(Puji)
+1001011001(Budi)
+
+Finance
+280608032(Mayrizca)
+1001105015(Fitta)
+
+Risk
+8210885435(Nanang Meruya)
+
+Operation
+W-117(Cideng)
+W-115(Cideng)
+8150501424(Bandung)
+8210183922(Bandung)
+8180905328(Bandung)
+---
+Approval 1
+8170205029(Ops Risk)
+1001303012(Ops Cideng)
+8150801596(Ops Bandung)
+8150101081(Ops Meruya)
+---
+Approval 2
+1000912029(IT)
+280407007(Risk)
+1000910002(Finance)
+8200382193(Ops Cideng)
+1001303006(Ops Meruya)
+280108008(Ops Bandung)
+PettyCash
+W-242
+
+
+Flow Transaksi BON:
+1. Input Bon di Pettycash (Tombol Bayar)
+2. Approve 1 (Web BON_APR1)
+3. Approve 2 (Web BON_APR2)
+4. Validate (Web BON_PUST) -> Habis divaldidasi BON PUSAT "COPY KODE REFERENCE" Contoh : "003/10/2025/JAK/OP/OT"
+5. Buat Payment Voucher (Web BON_PUST)(8190780311) -> "PASTE KODE REFERENSI" biar keliatan Contoh : "003/10/2025/JAK/OP/OT" -> Habis itu masukin Tanggal Input(Nyesuain dari Tanggal Input PETTYCASH), Tanggal Pencairan,  Tanggal Bon Datang
+6. Check Payment Voucher (Web BON_PROCESS)(MAMAT Kepo@123) Bagian Action(Save&Check)
+7. Refill (Web BON_PROCESS)
+
+Flow Transaksi BON:
+1. Input Bon di Pettycash (Tombol Bayar) - W-242 (Ambil yg Operasional Cabang Jakarta-Cideng)
+2. Approve 1 (Web BON_APR1) - 1001303012
+3. Approve 2 (Web BON_APR2) - 8200382193
+4. Validate (Web BON_PUST) - 280608032
+5. Buat Payment Voucher (Web BON_PUST) - 280608032
+6. Check Payment Voucher (Web BON_PROCESS) - Mamat
+7. Refill (Web BON_PROCESS) - Mamat
